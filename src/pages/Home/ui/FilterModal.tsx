@@ -4,8 +4,8 @@ import { Field } from './Field'
 const FORM_STYLES = [
 	'w-9/10',
 	'top-8',
-	'py-[40px]',
-	'px-[34px]',
+	'py-10',
+	'px-8',
 	'rounded-lg',
 	'text-[#31393C]',
 	'bg-white',
@@ -13,12 +13,9 @@ const FORM_STYLES = [
 	'border-2',
 	'border-gray-200'
 ].join(' ')
-const TITLE_STYLES = [
-	'text-[40px]',
-	'font-medium',
-	'text-center',
-	'pb-[25px]'
-].join(' ')
+const TITLE_STYLES = ['text-[40px]', 'font-medium', 'text-center', 'pb-6'].join(
+	' '
+)
 
 const CLOSE_STYLES = [
 	'text-[#31393C]',
@@ -32,9 +29,9 @@ const APPLY_STYLES = [
 	'bg-[#FF5F00]',
 	'text-[#FFF]',
 	'font-semibold',
-	'text-[16px]',
-	'py-[20px]',
-	'px-[70px]',
+	'text-base',
+	'py-5',
+	'px-17',
 	'rounded-xl'
 ].join(' ')
 
@@ -43,7 +40,7 @@ const CLEAR_STYLES = [
 	'right-0',
 	'text-[#078691]',
 	'font-medium',
-	'text-[16px]',
+	'text-base',
 	'underline',
 	'decoration-1'
 ].join(' ')

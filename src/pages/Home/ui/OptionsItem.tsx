@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react'
 
 const LI_STYLES = [
-	'text-[14px]',
+	'text-sm',
 	'font-regular',
 	'flex',
 	'items-center',
-	'gap-[16px]',
+	'gap-4',
 	'w-1/4'
 ].join(' ')
 

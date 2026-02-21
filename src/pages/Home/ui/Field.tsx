@@ -1,18 +1,19 @@
 import { OptionsItem } from './OptionsItem'
 
-const TITLE_STYLES = ['text-[24px]', 'font-medium'].join(' ')
+const FIELD_STYLES = ['pt-8', 'border-t-2', 'border-[#B4B4B4]'].join(' ')
+const TITLE_STYLES = ['text-2xl', 'font-medium'].join(' ')
 const UL_STYLES = [
 	'flex',
 	'flex-wrap',
-	'gap-[10px]',
+	'gap-3',
 	'justify-between',
-	'pt-[24px]',
-	'pb-[56px]'
+	'pt-6',
+	'pb-9'
 ].join(' ')
 
 export const Field = () => {
 	return (
-		<div className="pt-8 border-t-2 border-[#B4B4B4]">
+		<div className={FIELD_STYLES}>
 			<h2 className={TITLE_STYLES}>{'Preliminary filter'}</h2>
 			<ul className={UL_STYLES}>
 				<OptionsItem />
