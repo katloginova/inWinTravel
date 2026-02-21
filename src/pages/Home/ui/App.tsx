@@ -1,3 +1,5 @@
+import { FilterModal } from './FilterModal'
+
 export const App = () => {
 	return (
 		<section className="w-full h-dvh flex items-center justify-center">
@@ -5,6 +7,7 @@ export const App = () => {
 			<h1 className="text-6xl text-gray-600 mb-12">
 				WinWinTravel frontend test task
 			</h1>
+			<FilterModal />
 		</section>
 	)
 }
