@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react'
 
+import { FilterChooseOption } from '@/shared/api/types/Filter'
+
 const LI_STYLES = [
 	'text-sm',
 	'font-regular',
@@ -9,7 +11,8 @@ const LI_STYLES = [
 	'w-1/4'
 ].join(' ')
 
-export const OptionsItem = () => {
+export const OptionsItem = (props: FilterChooseOption) => {
+	const { id, name } = props
 	const [isEnabled, setIsEnabled] = useState(false)
 	const handleClick = useCallback(() => {
 		setIsEnabled(!isEnabled)
@@ -22,11 +25,11 @@ export const OptionsItem = () => {
 		>
 			<input
 				className="size-5"
-				id={'id'}
+				id={id}
 				type="checkbox"
 				checked={isEnabled}
 			/>
-			<label htmlFor={'id'}>{'Breakfast included'}</label>
+			<label htmlFor={id}>{name}</label>
 		</li>
 	)
 }

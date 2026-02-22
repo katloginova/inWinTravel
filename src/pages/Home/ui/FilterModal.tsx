@@ -1,3 +1,5 @@
+import { FilterChoose } from '@/shared/api/types/Filter'
+
 import { Button } from './Button'
 import { Field } from './Field'
 
@@ -53,12 +55,21 @@ const FOOTER_STYLES = [
 	'border-t-2',
 	'border-[#B4B4B4]'
 ].join(' ')
-export const FilterModal = () => {
+type FilterModalProps = {
+	data: FilterChoose[]
+}
+export const FilterModal = ({ data }: FilterModalProps) => {
+	console.log(data)
+
 	return (
 		<form className={FORM_STYLES}>
 			<h2 className={TITLE_STYLES}>{'Filter'}</h2>
-			<Field />
-			<Field />
+			{data.map(fieldData => (
+				<Field
+					key={fieldData.id}
+					{...fieldData}
+				/>
+			))}
 			<Button
 				type="button"
 				label="Close"
