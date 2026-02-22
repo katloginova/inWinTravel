@@ -6,7 +6,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc && vite build",
-		"server": "json-server src/shared/temp/filterData.json --watch --port 3001",
+		"server": "json-server public/filterData.json --watch --port 3001",
 		"lint:all": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
 		"lint:file": "eslint --report-unused-disable-directives --max-warnings 0",
 		"format:all": "prettier --log-level warn --write .",

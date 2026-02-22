@@ -57,9 +57,10 @@ const FOOTER_STYLES = [
 ].join(' ')
 type FilterModalProps = {
 	data: FilterChoose[]
+	onClose: () => void
 }
-export const FilterModal = ({ data }: FilterModalProps) => {
-	console.log(data)
+export const FilterModal = (props: FilterModalProps) => {
+	const { data, onClose } = props
 
 	return (
 		<form className={FORM_STYLES}>
@@ -71,21 +72,19 @@ export const FilterModal = ({ data }: FilterModalProps) => {
 				/>
 			))}
 			<Button
-				type="button"
-				label="Close"
+				ariaLabel="Close"
 				className={CLOSE_STYLES}
+				onClick={onClose}
 			>{`✕`}</Button>
 			<div className={FOOTER_STYLES}>
 				<Button
-					type="button"
-					label="Apply"
+					ariaLabel="Apply"
 					className={APPLY_STYLES}
 				>
 					{'Apply'}
 				</Button>
 				<Button
-					type="button"
-					label="Clear"
+					ariaLabel="Clear"
 					className={CLEAR_STYLES}
 				>
 					{'Clear All Parameters'}

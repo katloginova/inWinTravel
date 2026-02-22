@@ -28,6 +28,7 @@ export const OptionsItem = (props: FilterChooseOption) => {
 				id={id}
 				type="checkbox"
 				checked={isEnabled}
+				readOnly
 			/>
 			<label htmlFor={id}>{name}</label>
 		</li>
