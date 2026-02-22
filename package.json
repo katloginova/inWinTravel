@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc && vite build",
+		"server": "json-server src/shared/temp/filterData.json --watch --port 3001",
 		"lint:all": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
 		"lint:file": "eslint --report-unused-disable-directives --max-warnings 0",
 		"format:all": "prettier --log-level warn --write .",
@@ -21,6 +22,7 @@
 		"date-fns": "^2.30.0",
 		"i18next": "^23.16.8",
 		"immer": "^10.1.1",
+		"json-server": "1.0.0-beta.9",
 		"react": "^19.1.0",
 		"react-dom": "^19.1.0",
 		"react-i18next": "^13.5.0",
