@@ -1,7 +1,7 @@
-import { FilterChoose } from '@/shared/api/types/Filter'
+import { FilterItem, FilterType } from '@/shared/api/types/Filter'
 
 import { Button } from './Button'
-import { Field } from './Field'
+import { ModalField } from './ModalField.tsx'
 
 const FORM_STYLES = [
 	'w-9/10',
@@ -56,21 +56,34 @@ const FOOTER_STYLES = [
 	'border-[#B4B4B4]'
 ].join(' ')
 type FilterModalProps = {
-	data: FilterChoose[]
+	data: FilterItem[]
 	onClose: () => void
 }
+
 export const FilterModal = (props: FilterModalProps) => {
 	const { data, onClose } = props
+	const draftFilter = [
+		{ id: 'MEAL_OPTIONS', type: FilterType.OPTION, optionsIds: ['breakfast'] },
+		{
+			id: 'RULES_POLICIES_PAYMENT',
+			type: FilterType.OPTION,
+			optionsIds: ['free-cancellation']
+		}
+	]
 
 	return (
 		<form className={FORM_STYLES}>
 			<h2 className={TITLE_STYLES}>{'Filter'}</h2>
-			{data.map(fieldData => (
-				<Field
-					key={fieldData.id}
-					{...fieldData}
-				/>
-			))}
+			{data.map(fieldData => {
+				const searchOptions = draftFilter.find(item => item.id === fieldData.id)
+				return (
+					<ModalField
+						key={fieldData.id}
+						{...fieldData}
+						initRequestOptions={searchOptions}
+					/>
+				)
+			})}
 			<Button
 				ariaLabel="Close"
 				className={CLOSE_STYLES}
