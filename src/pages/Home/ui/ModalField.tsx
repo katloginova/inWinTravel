@@ -1,5 +1,3 @@
-import { useCallback, useState } from 'react'
-
 import { FilterItem } from '@/shared/api/types/Filter'
 import { SearchRequestOptions } from '@/shared/api/types/SearchRequest/SearchRequestFilter.ts'
 
@@ -16,49 +14,37 @@ const UL_STYLES = [
 	'pb-9'
 ].join(' ')
 type ModalFieldProps = FilterItem & {
-	initRequestOptions?: SearchRequestOptions
+	value?: SearchRequestOptions
+	onChangeOptions: (value: SearchRequestOptions) => void
 }
 
 export const ModalField = (props: ModalFieldProps) => {
-	const { id, name, type, options, initRequestOptions } = props
-	const [requestOptions, setRequestOptions] = useState<SearchRequestOptions>(
-		initRequestOptions ?? { id, type, optionsIds: [] }
-	)
-	console.log(requestOptions)
-	const checkOption = useCallback(
-		(id: string, isChecked: boolean) => {
-			if (isChecked) {
-				setRequestOptions({
-					...requestOptions,
-					optionsIds: [...requestOptions.optionsIds, id]
-				})
-			} else {
-				setRequestOptions({
-					...requestOptions,
-					optionsIds: requestOptions.optionsIds.filter(
-						optionId => optionId !== id
-					)
-				})
-			}
-		},
-		[requestOptions]
-	)
+	const { id, name, type, options, value, onChangeOptions } = props
+
+	const checkOption = (optionId: string, isChecked: boolean) => {
+		onChangeOptions({
+			id,
+			type,
+			optionsIds: isChecked
+				? [...(value?.optionsIds ?? []), optionId]
+				: (value?.optionsIds ?? []).filter(id => id !== optionId)
+		})
+	}
+
 	return (
 		<div className={FIELD_STYLES}>
 			<h2 className={TITLE_STYLES}>{name}</h2>
 			<ul className={UL_STYLES}>
-				{options.map(option => {
-					return (
-						<ChooseOption
-							key={option.id}
-							{...option}
-							isChecked={requestOptions.optionsIds.includes(option.id)}
-							onCheckOption={(isChecked: boolean) =>
-								checkOption(option.id, isChecked)
-							}
-						/>
-					)
-				})}
+				{options.map(option => (
+					<ChooseOption
+						key={option.id}
+						{...option}
+						isChecked={value?.optionsIds.includes(option.id) ?? false}
+						checkOption={(isChecked: boolean) =>
+							checkOption(option.id, isChecked)
+						}
+					/>
+				))}
 			</ul>
 		</div>
 	)

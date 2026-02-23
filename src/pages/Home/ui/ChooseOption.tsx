@@ -13,12 +13,11 @@ const LI_STYLES = [
 
 type ChooseOptionProps = FilterChooseOption & {
 	isChecked: boolean
-	onCheckOption: (isChecked: boolean) => void
+	checkOption: (isChecked: boolean) => void
 }
 
 export const ChooseOption = (props: ChooseOptionProps) => {
-	const { id, name, isChecked, onCheckOption } = props
-	console.log(id)
+	const { id, name, isChecked, checkOption } = props
 
 	return (
 		<li className={LI_STYLES}>
@@ -28,7 +27,7 @@ export const ChooseOption = (props: ChooseOptionProps) => {
 				type="checkbox"
 				checked={isChecked}
 				onChange={(e: ChangeEvent<HTMLInputElement>) =>
-					onCheckOption(e.target.checked)
+					checkOption(e.target.checked)
 				}
 			/>
 			<label htmlFor={id}>{name}</label>

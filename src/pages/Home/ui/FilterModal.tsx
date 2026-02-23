@@ -1,4 +1,11 @@
-import { FilterItem, FilterType } from '@/shared/api/types/Filter'
+import { useState } from 'react'
+
+import { FilterItem } from '@/shared/api/types/Filter'
+import {
+	SearchRequestFilter,
+	SearchRequestOptions
+} from '@/shared/api/types/SearchRequest/SearchRequestFilter.ts'
+import { useSearchRequestStore } from '@/shared/api/useSearchRequestStore'
 
 import { Button } from './Button'
 import { ModalField } from './ModalField.tsx'
@@ -62,28 +69,28 @@ type FilterModalProps = {
 
 export const FilterModal = (props: FilterModalProps) => {
 	const { data, onClose } = props
-	const draftFilter = [
-		{ id: 'MEAL_OPTIONS', type: FilterType.OPTION, optionsIds: ['breakfast'] },
-		{
-			id: 'RULES_POLICIES_PAYMENT',
-			type: FilterType.OPTION,
-			optionsIds: ['free-cancellation']
-		}
-	]
-
+	const { searchRequest, setSearchRequest } = useSearchRequestStore()
+	const [draftFilter, setDraftFilter] =
+		useState<SearchRequestFilter>(searchRequest)
+	const updateFilter = (updated: SearchRequestOptions) => {
+		setDraftFilter(prev => {
+			const withoutCurrent = prev.filter(filter => filter.id !== updated.id)
+			return [...withoutCurrent, updated]
+		})
+		setSearchRequest(draftFilter)
+	}
+	console.log(searchRequest)
 	return (
 		<form className={FORM_STYLES}>
 			<h2 className={TITLE_STYLES}>{'Filter'}</h2>
-			{data.map(fieldData => {
-				const searchOptions = draftFilter.find(item => item.id === fieldData.id)
-				return (
-					<ModalField
-						key={fieldData.id}
-						{...fieldData}
-						initRequestOptions={searchOptions}
-					/>
-				)
-			})}
+			{data.map(fieldData => (
+				<ModalField
+					key={fieldData.id}
+					{...fieldData}
+					value={draftFilter.find(item => item.id === fieldData.id)}
+					onChangeOptions={updateFilter}
+				/>
+			))}
 			<Button
 				ariaLabel="Close"
 				className={CLOSE_STYLES}
@@ -93,6 +100,7 @@ export const FilterModal = (props: FilterModalProps) => {
 				<Button
 					ariaLabel="Apply"
 					className={APPLY_STYLES}
+					onClick={() => console.log('Apply')}
 				>
 					{'Apply'}
 				</Button>
