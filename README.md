@@ -91,3 +91,9 @@ Also, to see how the compiled version of the program looks, you can use the scri
 ```shell
 npm run preview
 ```
+
+To make a request to the server was installed json-server (http://localhost:3001/filterItems)
+
+```shell
+pnpm run server
+```
