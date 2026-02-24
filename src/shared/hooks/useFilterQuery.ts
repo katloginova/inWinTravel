@@ -2,9 +2,9 @@ import { UseQueryResult, useQuery } from '@tanstack/react-query'
 
 import type { FilterItem } from '@/shared/api/types/Filter'
 
-const URL = 'http://localhost:3001/filterItems'
+import { filterItems } from '../temp/filterData.json'
 
-const getFilters = () => fetch(URL).then(res => res.json())
+const getFilters = () => Promise.resolve(filterItems as FilterItem[])
 
 export const useFilterQuery = (): UseQueryResult<FilterItem[]> => {
 	return useQuery<FilterItem[]>({
@@ -12,4 +12,3 @@ export const useFilterQuery = (): UseQueryResult<FilterItem[]> => {
 		queryFn: getFilters
 	})
 }
-export const useUpdate = () => useQuery({ queryKey: ['filters'] })
