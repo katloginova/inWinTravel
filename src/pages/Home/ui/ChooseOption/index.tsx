@@ -1,28 +1,15 @@
 import { ChangeEvent } from 'react'
 
-import { FilterChooseOption } from '@/shared/api/types/Filter'
-
-const LI_STYLES = [
-	'text-sm',
-	'font-regular',
-	'flex',
-	'items-center',
-	'gap-4',
-	'w-1/4'
-].join(' ')
-
-type ChooseOptionProps = FilterChooseOption & {
-	isChecked: boolean
-	checkOption: (isChecked: boolean) => void
-}
+import { CHOOSE_OPTION } from './styles'
+import type { ChooseOptionProps } from './type'
 
 export const ChooseOption = (props: ChooseOptionProps) => {
 	const { id, name, isChecked, checkOption } = props
 
 	return (
-		<li className={LI_STYLES}>
+		<li className={CHOOSE_OPTION.container}>
 			<input
-				className="size-5"
+				className={CHOOSE_OPTION.input}
 				id={id}
 				type="checkbox"
 				checked={isChecked}

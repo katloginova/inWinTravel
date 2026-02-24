@@ -1,13 +1,6 @@
-import * as React from 'react'
+import type { ButtonProps } from './type'
 
-type Button = {
-	className?: string
-	ariaLabel?: string
-	children: React.ReactNode
-	onClick?: () => void
-	disabled?: boolean
-}
-export const Button = (props: Button) => {
+export const Button = (props: ButtonProps) => {
 	const {
 		className = '',
 		ariaLabel = '',
